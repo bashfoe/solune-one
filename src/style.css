@@ -2066,3 +2066,12 @@ html:not(.dark):not(.solid) .nav :focus-visible {
     box-shadow: 0 -1px 0 0 color-mix(in oklab, var(--sun), var(--dark) calc(clamp(0, (var(--t, 0) - 0.62) * 8, 1) * 100%));
   }
 }
+@media (max-width: 760px) {
+  /* Changing the font's width axis re-shapes the word on every scroll step, and iPhones show that as stutter.
+     There the word opens by a horizontal scale instead: same travel, done by the compositor. */
+  .hero__word {
+    font-stretch: 78%;
+    scale: calc((1.08 - var(--hero, 1) * 0.08) * (1 + (1 - var(--hero, 1)) * 0.28)) calc(1.08 - var(--hero, 1) * 0.08);
+    will-change: transform, opacity;
+  }
+}
