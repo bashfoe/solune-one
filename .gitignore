@@ -1,0 +1,7 @@
+node_modules
+dist
+.render
+.DS_Store
+*.blend1
+.jury
+__pycache__

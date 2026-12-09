@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Solune One – headphones that open into a speaker (design concept)</title>
+    <meta name="description" content="Solune One is a design concept: over-ear headphones that open into a table speaker. Not a real product." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Solune One – headphones that open into a speaker (design concept)" />
+    <meta property="og:description" content="A design concept: over-ear headphones that open into a table speaker. Not a real product." />
+    <meta property="og:image" content="reference/final_front.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#F55D0A" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231d1d1f'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23f2a20c'/%3E%3C/svg%3E" />
+    <link rel="preload" as="image" href="sequences/main/0001.webp" type="image/webp" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="nav">
+      <a class="nav__brand" href="#top">Solune</a>
+      <nav aria-label="Sections">
+        <a href="#solo">Solo</a>
+        <a href="#turn">Turn</a>
+        <a href="#room">Room</a>
+        <a href="#inside">Inside</a>
+        <a href="#specs">Specs</a>
+      </nav>
+      <a class="nav__tag" href="#about"><span>Concept</span></a>
+    </header>
+
+    <main id="main">
+      <!-- 1-4: Hero, Solo, The Turn and Room share ONE pinned stage and one continuous sequence.
+           The chapters are text overlays; data-scroll is each chapter's scroll length in vh,
+           data-seconds its share of the 22 s camera move. -->
+      <section class="scene scene--journey" id="top" data-seq="main" data-seq-m="main-m">
+        <div class="scene__stage">
+          <div class="orb" aria-hidden="true"></div>
+          <div class="night" aria-hidden="true"></div>
+          <div class="waves" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="hero__word" aria-hidden="true"><span class="hero__line"><b style="--i: 0">S</b><b style="--i: 1">O</b><b style="--i: 2">L</b><b style="--i: 3">U</b><b style="--i: 4">N</b><b style="--i: 5">E</b></span></p>
+          <img class="poster" src="sequences/main/0001.webp" srcset="sequences/main-m/0001.webp 1280w, sequences/main/0001.webp 2560w" sizes="(max-width: 760px) 300vw, 100vw" width="1280" height="720" fetchpriority="high"
+            alt="Solune One seen from the front: two round ear cups joined by a single flat band, a thin marigold rim on each outer side." />
+          <canvas aria-hidden="true"></canvas>
+          <div class="rings" aria-hidden="true"><i></i><i></i></div>
+        </div>
+        <div class="scene__copy">
+          <!-- 1 Hero -->
+          <div class="chapter chapter--hero" data-ch="hero" data-scroll="100" data-seconds="5">
+            <div class="hero__copy">
+              <p class="eyebrow">Solune One</p>
+              <h1><span>One for you.</span> <span>One for the room.</span></h1>
+              <p class="lede">Headphones that open into a speaker.</p>
+              <a class="link" href="#turn">See it turn <span aria-hidden="true">↓</span></a>
+            </div>
+            <ul class="hero__meta">
+              <li>Solo to Room in under 2 seconds</li>
+              <li>Design concept, 2026</li>
+              <li class="hero__cue" aria-hidden="true">Scroll<i></i></li>
+            </ul>
+          </div>
+
+          <!-- 2 Solo -->
+          <div class="chapter chapter--solo" id="solo" data-ch="solo" data-scroll="210" data-seconds="4">
+            <img class="still" src="sequences/main/0169.webp" width="1280" height="720" loading="lazy"
+              alt="Solune One in three-quarter view, worn as headphones." />
+            <div class="steps">
+              <div class="step" data-in="-1" data-out="0.2">
+                <p class="eyebrow">Solo</p>
+                <h2>Close the door without closing a door.</h2>
+              </div>
+              <article class="step card" data-in="0.22" data-out="0.4">
+                <p class="fig" aria-hidden="true">286<small>g</small></p>
+                <h3>Weightless, nearly.</h3>
+                <p>A knitted band spreads 286 grams so evenly you forget where it sits.</p>
+              </article>
+              <article class="step card" data-in="0.42" data-out="0.58">
+                <p class="fig" aria-hidden="true">200<small>×/s</small></p>
+                <h3>Quiet on demand.</h3>
+                <p>Adaptive noise cancelling listens 200 times a second and steps in only as much as you need.</p>
+              </article>
+              <article class="step card" data-in="0.6" data-out="0.76">
+                <p class="fig" aria-hidden="true">40<small>mm</small></p>
+                <h3>Tuned like a room.</h3>
+                <p>Inward-facing 40 mm drivers shaped for width, so music sits around you, not inside your head.</p>
+              </article>
+              <article class="step card" data-in="0.78" data-out="2">
+                <p class="fig" aria-hidden="true">38<small>h</small></p>
+                <h3>All week.</h3>
+                <p>Up to 38 hours in Solo. Ten minutes of charge for four more.</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- 3 The Turn -->
+          <div class="chapter chapter--turn" id="turn" data-ch="turn" data-scroll="300" data-seconds="8">
+            <div class="stills">
+              <img class="still" src="sequences/main/0217.webp" width="1280" height="720" loading="lazy"
+                alt="Solo: Solune One as headphones, speaker grilles on the outside." />
+              <img class="still still--dark" src="sequences/main/0409.webp" width="1280" height="720" loading="lazy"
+                alt="Room: both ear cups turned to the front and standing side by side on a table, their aluminium speaker grilles with marigold rims facing forward." />
+            </div>
+            <h2 class="visually-hidden">The Turn: from headphones to speaker in three moves</h2>
+            <ol class="steps steps--big">
+              <li class="step" data-in="0.02" data-out="0.3">
+                <strong>Turn.</strong>
+                <span>Both cups turn at the joint. The grilles come round to the front.</span>
+              </li>
+              <li class="step" data-in="0.32" data-out="0.65">
+                <strong>Fold.</strong>
+                <span>The band settles into a stand.</span>
+              </li>
+              <li class="step" data-in="0.67" data-out="2">
+                <strong>Set it down.</strong>
+                <span>Two grilles forward. That's stereo.</span>
+              </li>
+            </ol>
+            <div class="rail" aria-hidden="true"><span>Solo</span><i><b></b></i><span>Room</span></div>
+          </div>
+
+          <!-- 4 Room -->
+          <div class="chapter chapter--room" id="room" data-ch="room" data-scroll="180" data-seconds="5">
+            <img class="still still--dark" src="sequences/main/0505.webp" width="1280" height="720" loading="lazy"
+              alt="Solune One as a speaker, seen from a little further away: both grilles face forward, the band lies flat underneath as the base." />
+            <div class="room__head">
+              <p class="eyebrow">Room</p>
+              <h2>Now it's for everyone.</h2>
+              <p class="lede">Set it on a table and the evening has a soundtrack.</p>
+            </div>
+            <div class="notes" tabindex="0" role="group" aria-label="Room mode in three notes">
+              <article class="step note" data-in="0.2" data-out="2" data-in-m="0.2" data-out-m="0.4">
+                <h3>Fills the table, not the building.</h3>
+                <p>Tuned for conversation distance: clear at one metre, kind to the neighbours.</p>
+              </article>
+              <article class="step note" data-in="0.42" data-out="2" data-in-m="0.42" data-out-m="0.62">
+                <h3>Hands on.</h3>
+                <p>Tap the top to pause. Turn either cup to change the volume.</p>
+              </article>
+              <article class="step note" data-in="0.64" data-out="2" data-in-m="0.64" data-out-m="2">
+                <h3>Pass it on.</h3>
+                <p>Anyone nearby can queue the next song. No app required.</p>
+              </article>
+            </div>
+            <p class="step room__close" data-in="0.82" data-out="2">Up to 14 hours in Room.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- The joint: the visitor turns the cups by hand (range input, drag on the stage, arrow keys) -->
+      <section class="joint" id="joint" aria-labelledby="joint-h">
+        <div class="joint__copy">
+          <p class="eyebrow">The joint</p>
+          <h2 id="joint-h">One hinge does the whole trick.</h2>
+          <p class="lede">Most headphones fold to get smaller. This pair turns to get louder. Try it.</p>
+          <ol class="joint__facts">
+            <li><strong>It clicks.</strong> A magnet holds each cup facing in or facing out. Nothing in between, so nothing sags.</li>
+            <li><strong>It knows.</strong> A sensor in the joint reads the angle. Facing in, the 40 mm drivers play. Facing out, the 45 mm pair takes over.</li>
+            <li><strong>It stands.</strong> The band folds flat under the cups and becomes the foot. Set it down and it stays where you put it.</li>
+          </ol>
+        </div>
+        <div class="joint__stage">
+          <img class="joint__still" src="sequences/main/0313.webp" width="1280" height="720" loading="lazy"
+            alt="Solune One halfway through the turn: both cups rotated at the joint, grilles coming round to the front." />
+          <canvas aria-hidden="true"></canvas>
+          <p class="joint__hint" aria-hidden="true">Drag to turn</p>
+          <label class="joint__rail"><span>Solo</span><input type="range" min="0" max="1000" value="0" aria-label="Turn the cups from Solo to Room" /><span>Room</span></label>
+        </div>
+      </section>
+
+      <div class="band" aria-hidden="true">
+        <p><span>One for you</span><i></i><span>One for the room</span><i></i><span>One for you</span><i></i><span>One for the room</span><i></i><span>One for you</span><i></i><span>One for the room</span><i></i></p>
+      </div>
+
+      <!-- 5 Inside: a deliberate cut, new chapter on a light background -->
+      <section class="scene scene--inside" id="inside" data-seq="s5" data-seq-m="s5m" style="--len: 300vh">
+        <div class="scene__stage">
+          <img class="poster" src="sequences/s5/0001.webp" width="1280" height="720" loading="lazy" alt="" />
+          <canvas aria-hidden="true"></canvas>
+        </div>
+        <div class="scene__copy">
+          <img class="still" src="sequences/s5/0144.webp" width="1280" height="720" loading="lazy"
+            alt="One ear cup taken apart along its axis: marigold knit cushion, Solo driver, cream shell with the joint and a piece of the band, battery, Room driver and the aluminium speaker grille with its marigold rim." />
+          <div class="inside">
+            <div class="step inside__head" data-in="-1" data-out="2" data-in-m="-1" data-out-m="0.24">
+              <p class="eyebrow">Inside</p>
+              <h2>Simple outside. Considered inside.</h2>
+              <p class="lede">Two drivers a side. One faces in, one faces out.</p>
+            </div>
+            <!-- outside to inside; on desktop each card sits at its part (positions: src/s5-anchors.json) -->
+            <article class="step card callout" data-in="0.25" data-out="2" data-in-m="0.25" data-out-m="0.34">
+              <h3><span class="no">01</span> Speaker grille</h3>
+              <p>Perforated aluminium, marigold rim. One on each cup, so Room plays in stereo.</p>
+            </article>
+            <article class="step card callout" data-in="0.33" data-out="2" data-in-m="0.34" data-out-m="0.42">
+              <h3><span class="no">02</span> Room driver</h3>
+              <p>Faces out. Fills the table.</p>
+            </article>
+            <article class="step card callout" data-in="0.42" data-out="2" data-in-m="0.42" data-out-m="0.5">
+              <h3><span class="no">03</span> Battery</h3>
+              <p>One in each cup, so nothing pulls to one side.</p>
+            </article>
+            <article class="step card callout" data-in="0.5" data-out="2" data-in-m="0.5" data-out-m="0.59">
+              <h3><span class="no">04</span> Shell</h3>
+              <p>Carries the joint. Everything else clicks into it.</p>
+            </article>
+            <article class="step card callout" data-in="0.58" data-out="2" data-in-m="0.59" data-out-m="0.67">
+              <h3><span class="no">05</span> Solo driver</h3>
+              <p>Faces in. Tuned for one listener.</p>
+            </article>
+            <article class="step card callout" data-in="0.67" data-out="2" data-in-m="0.67" data-out-m="2">
+              <h3><span class="no">06</span> Cushion</h3>
+              <p>Marigold knit. Lifts off by hand, a fresh one clicks on.</p>
+            </article>
+          </div>
+          <p class="footnote">Illustrative layout. Not a technical drawing.</p>
+        </div>
+      </section>
+
+      <!-- 6 Colours -->
+      <section class="colours" aria-labelledby="colours-h">
+        <h2 class="visually-hidden" id="colours-h">Two colours</h2>
+        <figure class="colour colour--graphite">
+          <div class="colour__spin" data-spin="spin-graphite" tabindex="0" role="slider" aria-label="Turn the Graphite pair around" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0" aria-valuetext="0 degrees">
+            <img src="reference/colour_graphite.webp" width="1400" height="1500" fetchpriority="low"
+            alt="Solune One in Graphite: dark shells, marigold cushions and rims, brushed aluminium band." />
+            <canvas aria-hidden="true"></canvas>
+          </div>
+          <figcaption><strong>Graphite</strong><span>For the commute.</span></figcaption>
+        </figure>
+        <figure class="colour colour--chalk">
+          <div class="colour__spin" data-spin="spin-chalk" tabindex="0" role="slider" aria-label="Turn the Chalk pair around" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0" aria-valuetext="0 degrees">
+            <img src="reference/colour_chalk.webp" width="1400" height="1500" fetchpriority="low"
+            alt="Solune One in Chalk: warm white shells, marigold cushions and rims, brushed aluminium band." />
+            <canvas aria-hidden="true"></canvas>
+          </div>
+          <figcaption><strong>Chalk</strong><span>For the shelf.</span></figcaption>
+        </figure>
+        <p class="colours__note"><span class="colours__drag">Drag to turn. </span><span class="colours__rim">Both with a marigold rim.</span></p>
+      </section>
+
+      <!-- 7 Specs -->
+      <section class="specs" id="specs">
+        <header class="specs__head">
+          <p class="eyebrow">Specs</p>
+          <h2>The numbers, imagined.</h2>
+          <p class="lede">Concept values. Nothing here has been built or measured.</p>
+        </header>
+        <ul class="bento bento--v2">
+          <li class="tile tile--battery">
+            <h3>Battery</h3>
+            <p class="stat"><span class="num"><span data-count>38</span> h</span> Solo</p>
+            <div class="bar" style="--fill: 100%"></div>
+            <p class="stat"><span class="num"><span data-count>14</span> h</span> Room</p>
+            <div class="bar bar--room" style="--fill: 37%"></div>
+          </li>
+          <li class="tile tile--loop tile--ink tile--switch">
+            <img class="poster" src="sequences/main/0229.webp" width="1280" height="720" loading="lazy" alt="" />
+            <canvas data-loop="main" aria-hidden="true"></canvas>
+            <h3>Switch</h3>
+            <div class="tile__foot">
+              <p class="num num--xl"><small>under</small><span data-count>2</span> s</p>
+              <p>From Solo to Room.</p>
+            </div>
+          </li>
+          <li class="tile tile--gold tile--weight">
+            <h3>Weight</h3>
+            <div class="tile__foot">
+              <p class="num num--xl"><span data-count>286</span> g</p>
+              <p>Spread evenly by the knit band.</p>
+            </div>
+          </li>
+          <li class="tile tile--noise">
+            <h3>Noise</h3>
+            <div class="tile__foot">
+              <p class="num num--xl">ANC</p>
+              <p>Adaptive. Three levels, set by what's around you.</p>
+            </div>
+          </li>
+          <li class="tile tile--img tile--drivers">
+            <img src="reference/final_grille.webp" width="1344" height="752" loading="lazy" alt="" />
+            <h3>Drivers</h3>
+            <div class="tile__foot">
+              <p class="num num--xl"><span data-count>4</span></p>
+              <p>2 × 40 mm facing in, 2 × 45 mm facing out.</p>
+            </div>
+          </li>
+          <li class="tile tile--ink tile--charge">
+            <h3>Charge</h3>
+            <div class="tile__foot">
+              <p class="num num--xl"><span data-count>10</span> min</p>
+              <p>of USB-C gives 4 hours.</p>
+            </div>
+          </li>
+          <li class="tile tile--wireless">
+            <h3>Wireless</h3>
+            <div class="tile__foot">
+              <p class="num num--xl">6.0</p>
+              <p>Bluetooth. Two devices at once.</p>
+            </div>
+          </li>
+          <li class="tile tile--img tile--materials">
+            <img src="reference/final_cushion.webp" width="1344" height="752" loading="lazy" alt="" />
+            <h3>Materials</h3>
+            <div class="tile__foot">
+              <p class="num num--s">Recycled aluminium band. Knit cushions you can replace yourself.</p>
+            </div>
+          </li>
+        </ul>
+        <div class="sheet">
+          <h3>Data sheet <small>concept values</small></h3>
+          <dl>
+            <div><dt>Drivers, Solo</dt><dd>2 × 40 mm, facing in</dd></div>
+            <div><dt>Drivers, Room</dt><dd>2 × 45 mm, facing out</dd></div>
+            <div><dt>Frequency range</dt><dd>18 Hz to 24 kHz</dd></div>
+            <div><dt>Noise cancelling</dt><dd>Adaptive, three levels, six microphones</dd></div>
+            <div><dt>Battery</dt><dd>38 h Solo, 14 h Room</dd></div>
+            <div><dt>Fast charge</dt><dd>10 minutes for 4 hours, USB-C</dd></div>
+            <div><dt>Wireless</dt><dd>Bluetooth 6.0, two devices at once</dd></div>
+            <div><dt>Weight</dt><dd>286 g</dd></div>
+            <div><dt>Materials</dt><dd>Recycled aluminium, knit cushions you can replace</dd></div>
+            <div><dt>Colours</dt><dd>Chalk, Graphite, both with a marigold rim</dd></div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <!-- 7 Footer -->
+    <footer class="footer" id="about">
+      <p class="footer__word" aria-hidden="true">SOLUNE</p>
+      <p class="footer__notice"><strong>Design concept. Not a real product.</strong></p>
+      <p class="footer__text">
+        Solune One is a portfolio study. It is not for sale, has no price and is not affiliated with any audio
+        manufacturer. All specifications are invented.
+      </p>
+      <p class="footer__meta">
+        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        <span>Concept and design: Compass Digital Solutions · compass-ai.at</span>
+        <span>2026</span>
+      </p>
+    </footer>
+  </body>
+</html>
