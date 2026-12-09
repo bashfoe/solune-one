@@ -187,6 +187,11 @@ der Tisch ist nur Schattenfänger im Schatten-Pass `.render/final/main_shadow/` 
   Desktop aus, bevor die Bühne loslässt (`--exit-head`); hohe Handys (ab 780 px) stapeln die drei Room-Notizen und
   zeigen Turn/Fold/Set down größer; Haarlinie zwischen Bühne und Textfeld auf kleinen Handys geschlossen.
 
+- 9.12. Ruckeln am echten Handy: Ursache war das Entpacken jedes Filmbilds beim Zeichnen auf dem Haupt-Thread
+  (Profil mit 6-facher CPU-Drossel: 5,5 von 7,5 s, 65 Aussetzer über 50 ms). `Sequence` lädt am Handy jetzt Blobs und
+  entpackt ±8 Bilder um die aktuelle Stelle vorab per `createImageBitmap(blob)`; danach 0 Aussetzer.
+  `createImageBitmap(<img>)` hilft nicht, das entpackt synchron.
+
 ## Wenn eine neue Sitzung übernimmt
 
 1. `tail .render/final/render.log` – steht dort `@@ done`, ist der Film fertig. Sonst

@@ -16,6 +16,12 @@ export class Sequence {
   private started = false;
   private settle = 0;
   private count: number;
+  // Phones: drawing an <img> decodes it on the main thread, and that stalled the whole page (text included).
+  // There, frames near the current position are decoded ahead off the main thread and only those are drawn.
+  private windowed = matchMedia('(max-width: 760px)').matches && 'createImageBitmap' in window;
+  private blobs: Blob[] = []; // the files as fetched: only a blob decodes off the main thread, an <img> does not
+  private bmp = new Map<number, ImageBitmap>();
+  private busy = new Set<number>();
 
   constructor(
     private canvas: HTMLCanvasElement,
@@ -26,6 +32,7 @@ export class Sequence {
   ) {
     if (source) {
       this.imgs = source.imgs;
+      this.blobs = source.blobs;
       this.loaded = source.loaded;
       this.started = true;
     }
@@ -43,6 +50,19 @@ export class Sequence {
     const pump = () => {
       if (next >= order.length) return;
       const i = order[next++];
+      const url = `${this.dir}/${String(i * this.stride + 1).padStart(4, '0')}.webp`;
+      if (this.windowed) {
+        fetch(url)
+          .then((r) => (r.ok ? r.blob() : Promise.reject()))
+          .then((b) => {
+            this.blobs[i] = b;
+            this.loaded[i] = true;
+            this.paint();
+          })
+          .catch(() => {})
+          .then(pump);
+        return;
+      }
       const img = new Image();
       img.decoding = 'async';
       img.onload = () => {
@@ -52,7 +72,7 @@ export class Sequence {
         pump();
       };
       img.onerror = pump;
-      img.src = `${this.dir}/${String(i * this.stride + 1).padStart(4, '0')}.webp`;
+      img.src = url;
     };
     for (let k = 0; k < 6; k++) pump();
   }
@@ -66,12 +86,48 @@ export class Sequence {
     this.settle = window.setTimeout(() => this.paint(false, true), 140);
   }
 
+  /** Decode the frames around the current position ahead of time and drop those left behind. */
+  private warm() {
+    const c = Math.round(this.pos);
+    const R = 8;
+    for (const [k, b] of this.bmp) {
+      if (Math.abs(k - c) > R + 4) {
+        b.close();
+        this.bmp.delete(k);
+      }
+    }
+    for (let d = 0; d <= R; d++) {
+      for (const k of d ? [c + d, c - d] : [c]) {
+        if (this.busy.size >= 4) return;
+        if (k < 0 || k >= this.count || !this.loaded[k] || this.bmp.has(k) || this.busy.has(k)) continue;
+        this.busy.add(k);
+        createImageBitmap(this.blobs[k]).then(
+          (b) => {
+            this.busy.delete(k);
+            if (Math.abs(k - Math.round(this.pos)) > R + 4) b.close();
+            else this.bmp.set(k, b);
+            this.paint();
+          },
+          () => this.busy.delete(k),
+        );
+      }
+    }
+  }
+
+  private nearestDecoded(want: number) {
+    let best = -1;
+    for (const k of this.bmp.keys()) if (best < 0 || Math.abs(k - want) < Math.abs(best - want)) best = k;
+    return best;
+  }
+
   private paint(force = false, still = false) {
+    if (this.windowed) this.warm();
     // Between two frames the canvas shows a mix of both, so slow scrolling does not step.
     const a = Math.floor(this.pos);
     const f = this.pos - a;
-    const mix = !still && f > 0.02 && f < 0.98 && this.loaded[a] && this.loaded[a + 1];
-    const i = mix ? a : nearestLoaded(this.loaded, this.want);
+    const ready = (k: number) => (this.windowed ? this.bmp.has(k) : this.loaded[k]);
+    const mix = !still && f > 0.02 && f < 0.98 && ready(a) && ready(a + 1);
+    const i = mix ? a : this.windowed ? this.nearestDecoded(this.want) : nearestLoaded(this.loaded, this.want);
     const key = mix ? a + Math.round(f * 50) / 50 : i;
     if (i < 0 || (key === this.shown && !force)) return;
     const { canvas, ctx } = this;
@@ -83,17 +139,18 @@ export class Sequence {
       canvas.width = w;
       canvas.height = h;
     }
-    const put = (img: HTMLImageElement, alpha: number) => {
-      const r = coverRect(img.naturalWidth, img.naturalHeight, w, h);
+    const src = (k: number) => (this.windowed ? this.bmp.get(k)! : this.imgs[k]);
+    const put = (img: HTMLImageElement | ImageBitmap, alpha: number) => {
+      const r = coverRect('naturalWidth' in img ? img.naturalWidth : img.width, 'naturalHeight' in img ? img.naturalHeight : img.height, w, h);
       ctx.globalAlpha = alpha;
       ctx.drawImage(img, r.sx, r.sy, r.sw, r.sh, 0, 0, w, h);
     };
     ctx.globalCompositeOperation = 'source-over';
     ctx.clearRect(0, 0, w, h); // the hero frames are transparent
-    put(this.imgs[i], mix ? 1 - f : 1);
+    put(src(i), mix ? 1 - f : 1);
     if (mix) {
       ctx.globalCompositeOperation = 'lighter'; // adds up to a true cross-fade, alpha included
-      put(this.imgs[a + 1], f);
+      put(src(a + 1), f);
     }
     this.shown = key;
     canvas.classList.add('is-ready');
