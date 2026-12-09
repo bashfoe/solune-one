@@ -310,7 +310,8 @@ async function start() {
   // "Switch" tile: a short loop of the first second of the turn, only while it is on screen.
   const loopCanvas = document.querySelector<HTMLCanvasElement>('canvas[data-loop]');
   if (loopCanvas) {
-    const id = loopCanvas.dataset.loop!;
+    const big = loopCanvas.dataset.loop!;
+    const id = phone.matches && manifest[`${big}-m`] ? `${big}-m` : big; // phones took the 2560 px frames here: 57 MB for one tile
     const seq = new Sequence(loopCanvas, `sequences/${id}`, manifest[id].count);
     const [from, to] = [9 / 22, 10.6 / 22]; // seconds 9 to 10.6 of the 22 s move
     const tick = (t: number) => seq.draw(from + (to - from) * (0.5 - 0.5 * Math.cos((t * Math.PI) / 2)));
@@ -323,4 +324,25 @@ async function start() {
   }
 
   document.fonts.ready.then(() => ScrollTrigger.refresh());
+
+  // ?debug: a small frame meter, to compare browsers and phones (worst gap between frames, slow frames, last 3 s)
+  if (location.search.includes('debug')) {
+    const box = document.body.appendChild(document.createElement('pre'));
+    box.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99;margin:0;padding:6px 8px;background:#000;color:#0f0;font:12px/1.3 monospace;pointer-events:none';
+    let last = performance.now();
+    let gaps: number[] = [];
+    let total = { n: 0, slow: 0, worst: 0 };
+    gsap.ticker.add(() => {
+      const now = performance.now();
+      gaps.push(now - last);
+      last = now;
+    });
+    setInterval(() => {
+      const worst = Math.max(0, ...gaps);
+      const slow = gaps.filter((g) => g > 34).length;
+      total = { n: total.n + gaps.length, slow: total.slow + slow, worst: Math.max(total.worst, worst) };
+      box.textContent = `3s: ${gaps.length} frames, ${slow} slow, worst ${worst.toFixed(0)} ms\nall: ${total.n} frames, ${total.slow} slow, worst ${total.worst.toFixed(0)} ms\n${Sequence.mode}`;
+      gaps = [];
+    }, 3000);
+  }
 }

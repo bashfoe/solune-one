@@ -6,7 +6,33 @@ import { coverRect, frameIndex, loadOrder, nearestLoaded } from './lib';
  * so one landscape sequence serves desktop and the phone crop.
  * To use real footage: replace the files and the counts in public/sequences/manifest.json.
  */
+// One decode worker for all sequences (phones only). ?decode=img|blob forces an older path, for comparison.
+const forced = new URLSearchParams(location.search).get('decode');
+let worker: Worker | undefined;
+let calls = 0;
+const waiting = new Map<number, (r: { ok: boolean; bmp?: ImageBitmap }) => void>();
+function ask(t: 'load' | 'decode', url: string) {
+  return new Promise<{ ok: boolean; bmp?: ImageBitmap }>((done) => {
+    waiting.set(++calls, done);
+    worker!.postMessage({ id: calls, t, url });
+  });
+}
+function startWorker() {
+  if (worker || forced === 'blob') return !!worker;
+  try {
+    worker = new Worker(new URL('./decode.worker.ts', import.meta.url), { type: 'module' });
+    worker.onmessage = (e) => {
+      waiting.get(e.data.id)?.(e.data);
+      waiting.delete(e.data.id);
+    };
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export class Sequence {
+  static mode = 'img'; // how frames are decoded, shown by ?debug
   private ctx: CanvasRenderingContext2D;
   private imgs: HTMLImageElement[] = [];
   private loaded: boolean[] = [];
@@ -18,7 +44,8 @@ export class Sequence {
   private count: number;
   // Phones: drawing an <img> decodes it on the main thread, and that stalled the whole page (text included).
   // There, frames near the current position are decoded ahead off the main thread and only those are drawn.
-  private windowed = matchMedia('(max-width: 760px)').matches && 'createImageBitmap' in window;
+  private windowed = forced !== 'img' && matchMedia('(max-width: 760px)').matches && 'createImageBitmap' in window;
+  private inWorker = this.windowed && startWorker();
   private blobs: Blob[] = []; // the files as fetched: only a blob decodes off the main thread, an <img> does not
   private bmp = new Map<number, ImageBitmap>();
   private busy = new Set<number>();
@@ -37,8 +64,13 @@ export class Sequence {
       this.started = true;
     }
     this.count = Math.ceil(total / stride);
+    Sequence.mode = this.inWorker ? 'worker' : this.windowed ? 'blob' : 'img';
     this.ctx = canvas.getContext('2d')!;
     new ResizeObserver(() => this.paint(true)).observe(canvas);
+  }
+
+  private url(i: number) {
+    return new URL(`${this.dir}/${String(i * this.stride + 1).padStart(4, '0')}.webp`, location.href).href;
   }
 
   /** Start loading: coarse frames first, six requests at a time. Safe to call repeatedly. */
@@ -50,7 +82,17 @@ export class Sequence {
     const pump = () => {
       if (next >= order.length) return;
       const i = order[next++];
-      const url = `${this.dir}/${String(i * this.stride + 1).padStart(4, '0')}.webp`;
+      const url = this.url(i);
+      if (this.inWorker) {
+        ask('load', url).then((r) => {
+          if (r.ok) {
+            this.loaded[i] = true;
+            this.paint();
+          }
+          pump();
+        });
+        return;
+      }
       if (this.windowed) {
         fetch(url)
           .then((r) => (r.ok ? r.blob() : Promise.reject()))
@@ -101,7 +143,10 @@ export class Sequence {
         if (this.busy.size >= 4) return;
         if (k < 0 || k >= this.count || !this.loaded[k] || this.bmp.has(k) || this.busy.has(k)) continue;
         this.busy.add(k);
-        createImageBitmap(this.blobs[k]).then(
+        const job = this.inWorker
+          ? ask('decode', this.url(k)).then((r) => r.bmp ?? Promise.reject())
+          : createImageBitmap(this.blobs[k]);
+        job.then(
           (b) => {
             this.busy.delete(k);
             if (Math.abs(k - Math.round(this.pos)) > R + 4) b.close();
